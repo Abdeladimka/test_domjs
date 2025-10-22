@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+  <style>
+    /* style pour le h1 créé */
+    .created-h1 {
+      background: #588157;
+      border-radius: 5px;
+      padding: 5px;
+      color: #dad7cd;
+      display: inline-block;
+    }
+
+    /* hover via CSS — correct */
+    .created-h1:hover {
+      color: #fdf0d5;
+      cursor: default;
+    }
+    #main{
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center; 
+      height: 500px; 
+      border: 1px solid black;
+    }
+    #texthided{
+       color: #333; /* Text color */
+  font-size: 22px; /* Font size */
+  font-family: Arial, sans-serif; /* Font family */
+  font-weight: bold; /* Font weight (e.g., normal, bold, lighter) */
+  font-style: normal; /* Font style (e.g., normal, italic, oblique) */
+  text-align: center; /* Align text (e.g., left, right, center, justify) */
+    }
+    #lname{
+      width: 300px;
+      height: 30px;
+      border:solid ;
+      border-radius: 10px;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="main">
+    <h1 id="title">Hello World!</h1>
+    <p id="hint">This is a simple paragraph.</p>
+    <h2 id="texthided"></h2>
+    <input id="lname" type="text" placeholder="Entrez votre nom">
+    
+  </div>
+
+  <script>
+    let main = document.getElementById("main");
+
+    let div = document.createElement("div");
+    let H1element = document.createElement("h1");
+
+    H1element.textContent = "Created or not ?!";
+    H1element.classList.add("created-h1"); // applique la classe CSS
+
+    div.appendChild(H1element);
+    main.appendChild(div);
+
+    let lname = document.getElementById("lname");
+  let texthided = document.getElementById("texthided");
+
+  lname.addEventListener('input', (event) => {
+    let nom = event.target.value.trim();
+
+    if (nom !== "") {
+      texthided.innerHTML = `Welcome <span style="color:#0077b6;">${nom}</span>, to wonderland !`;
+    } else {
+      texthided.textContent = "";
+    }
+  });
+  
+  </script>
+</body>
+</html>
